@@ -1,6 +1,4 @@
 ﻿@page "/"
-@inject AuthService Auth
-@inject HttpClient Http
 
 <PageTitle>DryCleaner</PageTitle>
 
@@ -11,37 +9,24 @@
 </p>
 
 <AuthorizeView>
+
     <Authorized>
 
         <div class="alert alert-success">
             Добро пожаловать, @context.User.Identity?.Name!
         </div>
 
-        <button class="btn btn-outline-danger"
-                @onclick="Logout">
-            Выйти из системы
-        </button>
+        <h4>Возможности системы</h4>
 
-        <button class="btn btn-primary"
-                @onclick="CheckApiAsync">
-            Проверить доступ к API
-        </button>
+        <p>Выберите необходимый раздел в боковом меню.</p>
 
-        <a href="clients" class="btn btn-primary">
-            Управление клиентами
-        </a>
+        <ul>
+            <li>Управление клиентами</li>
+            <li>Управление категориями изделий</li>
+            <li>Управление изделиями</li>
+            <li>Управление заказами</li>
+        </ul>
 
-        <a href="categories" class="btn btn-primary">
-            Управление категориями
-        </a>
-
-        <a href="items" class="btn btn-primary">
-            Управление изделиями
-        </a>
-
-        <a href="orders" class="btn btn-primary">
-            Управление заказами
-        </a>
     </Authorized>
 
     <NotAuthorized>
@@ -59,34 +44,5 @@
         </a>
 
     </NotAuthorized>
+
 </AuthorizeView>
-
-@if (!string.IsNullOrEmpty(message))
-{
-    <p class="mt-3">@message</p>
-}
-
-@code {
-    private string message = "";
-
-    private void Logout()
-    {
-        Auth.Logout();
-        message = "";
-    }
-
-    private async Task CheckApiAsync()
-    {
-        try
-        {
-            using var response = await Http.GetAsync("api/clients");
-
-            message = $"Ответ сервера: {(int)response.StatusCode} " +
-                      $"{response.StatusCode}";
-        }
-        catch (Exception)
-        {
-            message = "Ошибка подключения к API";
-        }
-    }
-}
