@@ -175,9 +175,9 @@ else
 
     private async Task LoadAsync()
     {
-    items = (await Crud.GetAllAsync<ItemDto>("items"))
-        .OrderBy(item => item.Id)
-        .ToList();
+        items = (await Crud.GetAllAsync<ItemDto>("items"))
+            .OrderBy(item => item.Id)
+            .ToList();
     }
 
     private async Task SaveAsync()
