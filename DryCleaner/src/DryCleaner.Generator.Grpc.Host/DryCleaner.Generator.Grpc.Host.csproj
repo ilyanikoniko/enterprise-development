@@ -20,6 +20,7 @@
 	<ItemGroup>
 		<ProjectReference Include="..\DryCleaner.Generator\DryCleaner.Generator.csproj" />
 		<ProjectReference Include="..\DryCleaner.Contracts\DryCleaner.Contracts.csproj" />
+		<ProjectReference Include="..\DryCleaner.ServiceDefaults\DryCleaner.ServiceDefaults.csproj" />
 	</ItemGroup>
 
 </Project>

@@ -1,22 +1,22 @@
 ﻿using DryCleaner.Contracts.Protos;
+using DryCleaner.Generator.Grpc.Host.Options;
 using Grpc.Core;
+using Microsoft.Extensions.Options;
 
 namespace DryCleaner.Generator.Grpc.Host.Services;
 
 /// <summary>
 /// Служба потоковой передачи сгенерированных заказов
+/// </summary>
 /// <param name="generator">Генератор случайных заказов</param>
 /// <param name="logger">Логгер службы потоковой передачи</param>
-/// </summary>
+/// <param name="options">Настройки потоковой передачи заказов</param>
 public class OrderStreamingService(
     OrderGenerator generator,
-    ILogger<OrderStreamingService> logger)
+    ILogger<OrderStreamingService> logger,
+    IOptions<OrderStreamingOptions> options)
     : OrderGrpcService.OrderGrpcServiceBase
 {
-    private const int BatchCount = 3;
-    private const int BatchSize = 5;
-    private const int DelayMilliseconds = 1000;
-
     /// <inheritdoc />
     public override async Task OrderGetStream(
         OrderGetStreamRequest request,
@@ -33,20 +33,22 @@ public class OrderStreamingService(
                 "Необходимо передать корректные идентификаторы клиентов и изделий"));
         }
 
+        var settings = options.Value;
+
         logger.LogInformation("Начата потоковая передача заказов");
 
-        for (var i = 0; i < BatchCount; i++)
+        for (var i = 0; i < settings.BatchCount; i++)
         {
             context.CancellationToken.ThrowIfCancellationRequested();
 
             var orders = generator.Generate(
                 request.ClientIds,
                 request.ItemIds,
-                BatchSize);
+                settings.BatchSize);
 
             var response = new OrderGetStreamResponse
             {
-                IsFinal = i == BatchCount - 1
+                IsFinal = i == settings.BatchCount - 1
             };
 
             foreach (var order in orders)
@@ -65,12 +67,12 @@ public class OrderStreamingService(
             logger.LogInformation(
                 "Отправлен пакет {BatchNumber} из {BatchCount}",
                 i + 1,
-                BatchCount);
+                settings.BatchCount);
 
             if (!response.IsFinal)
             {
                 await Task.Delay(
-                    DelayMilliseconds,
+                    settings.DelayMilliseconds,
                     context.CancellationToken);
             }
         }
