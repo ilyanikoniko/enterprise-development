@@ -157,7 +157,9 @@ else
 
     private async Task LoadAsync()
     {
-        categories = await Crud.GetAllAsync<CategoryDto>("categories");
+    categories = (await Crud.GetAllAsync<CategoryDto>("categories"))
+        .OrderBy(category => category.Id)
+        .ToList();
     }
 
     private async Task SaveAsync()
