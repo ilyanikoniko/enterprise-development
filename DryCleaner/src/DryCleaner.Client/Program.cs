@@ -24,4 +24,6 @@ builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<AuthenticationStateProvider>(sp =>
     sp.GetRequiredService<AuthService>());
 
+builder.Services.AddScoped<CrudApiService>();
+
 await builder.Build().RunAsync();
