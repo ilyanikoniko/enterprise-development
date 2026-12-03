@@ -40,4 +40,11 @@ else
     api.WithHttpHealthCheck("/health", endpointName: "https");
 }
 
+builder.AddProject<Projects.DryCleaner_Client>(
+        "drycleanerclient",
+        launchProfileName: "https")
+    .WithReference(api)
+    .WaitFor(api)
+    .WithExternalHttpEndpoints();
+
 builder.Build().Run();

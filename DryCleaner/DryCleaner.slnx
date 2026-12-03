@@ -5,6 +5,7 @@
   <Project Path="src/DryCleaner.Api/DryCleaner.Api.csproj" />
   <Project Path="src/DryCleaner.AppHost/DryCleaner.AppHost.csproj" />
   <Project Path="src/DryCleaner.Application/DryCleaner.Application.csproj" />
+  <Project Path="src/DryCleaner.Client/DryCleaner.Client.csproj" />
   <Project Path="src/DryCleaner.Contracts/DryCleaner.Contracts.csproj" />
   <Project Path="src/DryCleaner.Domain/DryCleaner.Domain.csproj" />
   <Project Path="src/DryCleaner.Generator.Grpc.Host/DryCleaner.Generator.Grpc.Host.csproj" Id="74f5e5e2-e06c-4cd1-aeec-ec7b33fdc626" />
